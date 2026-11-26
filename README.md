@@ -1,0 +1,47 @@
+# Electronics Lab Pro — 1.0.0
+
+A dependency-free, mobile-friendly educational circuit workbench. Create virtual circuits, connect pins, change component values, and inspect genuine calculated DC, transient and AC responses. Designed for Android + Termux and static hosting.
+
+## Quick start
+
+Requires Node.js 20+ and npm. No external npm packages or API keys are required.
+
+```sh
+cd frontend
+npm ci --offline
+npm test
+npm run build
+npm run dev
+```
+
+Open `http://127.0.0.1:5173` while Termux is running. Demo → Run in DC mode: the 1 kΩ resistor displays 5 mA and 25 mW. Use the component palette, tap empty canvas, then choose Wire and tap two pins. Select / Move drags components; Pan moves the canvas. Save stores one project locally; JSON exports portable projects. Delete wires using the Wires panel. Labs opens the built-in examples. Select a signal before plotting or exporting results.
+
+## Implemented features
+
+- SVG circuit editor with snapping, pan, zoom, rotation, duplicate, delete, explicit pin connections, and undo/redo.
+- Nine component types: resistor, ideal voltage/current sources, ground, switch, capacitor, inductor, piecewise-linear diode and LED.
+- DC modified nodal analysis with pivoted Gaussian elimination; capacitor open and inductor short in DC.
+- Backward Euler transient response, zero initial capacitor voltage and inductor current, constant-source step input.
+- Linear AC complex MNA using a real block matrix, logarithmic frequency sweep, magnitude (dBV referenced to 1 V) and phase.
+- Per-element voltage, current, power, time-domain charts and CSV results. AC reports voltage magnitude and phase, not a general transfer-function ratio.
+- 18 runnable example labs, two explicitly unavailable roadmap entries.
+- Local save, validated JSON import/export, SVG export, partial Uzbek/English interface, light/dark theme.
+- Service worker, web manifest, static GitHub Pages build. Offline support is implemented but has not been browser-verified in this environment.
+
+## Architecture
+
+`frontend/src/engine.mjs`: validated project schema, union-find netlist, numerical solvers. `labs.mjs`: sample circuits. `main.mjs`: SVG editor and controls. `scripts/`: local static server and build. No runtime dependencies and no backend required. The earlier React/TypeScript design was replaced by native JavaScript modules so that installation and build do not depend on package registry access.
+
+## Tests
+
+`npm test` runs 23 automated tests, including analytic DC/RC/RL/AC benchmarks, diode/LED models, invalid projects, and execution of all 18 available labs. `npm run build` copies the static files and checks JavaScript syntax and manifest JSON. See `docs/validation.md` for limitations and manual checks. A physical Android browser was not tested for this release.
+
+## GitHub Pages
+
+Push the source to a repository with default branch `main`. In repository Settings → Pages → Build and deployment, select **GitHub Actions**. Run the Deploy GitHub Pages workflow if needed. Relative assets are compatible with repository subpaths. GitHub Actions and actual hosted deployment have not been run here.
+
+## Model limitations
+
+Educational virtual circuits only, not real electrical design or a SPICE replacement. Ideal sources, lumped elements and simplified 10 Ω on / 1 GΩ off diode models; no reverse breakdown, temperature, transistor or op-amp models. No arbitrary waveform generator, physical instrument emulation, backend, multi-project database, or full translation. Wires connect only explicit pins, and geometric intersections alone do not create connections. AC is linear only; transient uses a fixed time step. DC supports up to 100 parts, transient/AC up to 40; these are input limits, not performance guarantees. Some valid but ill-conditioned circuits can be rejected. See `docs/architecture.md`.
+
+MIT license. Contributions and reproducible bug reports are welcome.

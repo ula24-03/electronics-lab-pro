@@ -1,0 +1,10 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {example,solve,validate} from '../src/engine.mjs';
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
+test('5 V / 1kΩ',()=>{const r=solve(example()).results.find(x=>x.id==='R1');near(r.i,.005);near(r.power,.025)});
+test('series',()=>{const p=example();p.parts.push({id:'R2',kind:'R',x:0,y:0,rotation:0,value:1000});p.parts[0].value=10;p.wires=p.wires.filter(w=>!(w.a==='V1:b'&&w.b==='R1:b'));p.wires.push({a:'R1:b',b:'R2:a'},{a:'R2:b',b:'V1:b'});for(const r of solve(p).results.filter(x=>x.id.startsWith('R'))){near(r.i,.005);near(r.v,5)}});
+test('parallel',()=>{const p=example();p.parts[0].value=10;p.parts.push({id:'R2',kind:'R',x:0,y:0,rotation:0,value:1000});p.wires.push({a:'R2:a',b:'V1:a'},{a:'R2:b',b:'V1:b'});near(solve(p).results[0].i,-.02)});
+test('divider',()=>{const p=example();p.parts[0].value=12;p.parts[1].value=2000;p.parts.push({id:'R2',kind:'R',x:0,y:0,rotation:0,value:1000});p.wires=p.wires.filter(w=>!(w.a==='V1:b'&&w.b==='R1:b'));p.wires.push({a:'R1:b',b:'R2:a'},{a:'R2:b',b:'V1:b'});near(solve(p).results.find(x=>x.id==='R2').v,4)});
+test('missing ground',()=>{const p=example();p.parts.pop();p.wires.pop();assert.throws(()=>solve(p),/Ground/)});
+test('floating node',()=>{const p=example();p.wires=[];assert.throws(()=>solve(p),/Singular/)});
+test('invalid resistor',()=>{const p=example();p.parts[1].value=0;assert.throws(()=>validate(p))});
+test('bad wire',()=>{const p=example();p.wires.push({a:'bad',b:'V1:a'});assert.throws(()=>validate(p))});

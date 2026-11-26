@@ -1,0 +1,17 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {series,solve,transient,ac,validate} from '../src/engine.mjs';import {labs} from '../src/labs.mjs';
+const near=(a,b,t)=>assert.ok(Math.abs(a-b)<=t,`${a} != ${b} ±${t}`);
+test('RC backward Euler at tau',()=>{const p=series([['V',5],['R',1000],['C',.0001]]);const r=transient(p,{duration:.1,steps:1000}).at(-1).results.find(r=>r.id==='C3');near(r.v,5*(1-Math.exp(-1)),.002)});
+test('RL backward Euler at tau',()=>{const p=series([['V',5],['R',100],['L',1]]);near(transient(p,{duration:.01,steps:1000}).at(-1).results.find(r=>r.id==='L3').i,.05*(1-Math.exp(-1)),.00002)});
+test('RLC settles',()=>{const p=series([['V',5],['R',100],['L',.1],['C',.0001]]);near(transient(p,{duration:.5,steps:500}).at(-1).results.find(r=>r.id==='C4').v,5,.001)});
+test('DC capacitor open',()=>{const r=solve(series([['V',5],['R',1000],['C',.0001]])).results.find(r=>r.id==='C3');near(r.v,5,1e-9);near(r.i,0,1e-9)});
+test('DC inductor short',()=>{const r=solve(series([['V',5],['R',1000],['L',.1]])).results.find(r=>r.id==='L3');near(r.i,.005,1e-9);near(r.v,0,1e-9)});
+test('RC low pass cutoff',()=>{const fc=1/(2*Math.PI*1000*1e-7);const r=ac(series([['V',1],['R',1000],['C',1e-7]]),{start:fc,stop:fc*10,points:2})[0].results.find(r=>r.id==='C3');near(r.magnitude,Math.SQRT1_2,1e-10);near(r.phase,-45,1e-9)});
+test('RC high pass cutoff',()=>{const fc=1/(2*Math.PI*1000*1e-7);const r=ac(series([['V',1],['C',1e-7],['R',1000]]),{start:fc,stop:fc*10,points:2})[0].results.find(r=>r.id==='R3');near(r.magnitude,Math.SQRT1_2,1e-10);near(r.phase,45,1e-9)});
+test('diode forward model',()=>{const r=solve(series([['V',5],['R',1000],['D',.7]])).results.find(r=>r.id==='D3');near(r.i,4.3/1010,1e-10)});
+test('LED forward model',()=>{const r=solve(series([['V',5],['R',1000],['LED',2]])).results.find(r=>r.id==='LED3');near(r.i,3/1010,1e-10)});
+test('reverse diode leakage',()=>{const r=solve(series([['V',-5],['R',1000],['D',.7]])).results.find(r=>r.id==='D3');near(r.i,-5/(1e9+1000),1e-12)});
+test('AC rejects nonlinear parts',()=>assert.throws(()=>ac(series([['V',5],['R',1000],['D',.7]])),/linear/));
+test('invalid duration and steps',()=>assert.throws(()=>transient(series([['V',5],['R',1000]]),{duration:0,steps:20}),/limits/));
+test('invalid capacitor',()=>assert.throws(()=>validate(series([['V',5],['C',0]])),/Invalid/));
+test('all available labs solve',()=>{for(const [name,mode,make] of labs){if(!make)continue;const p=make();try{if(mode==='DC')solve(p);else if(mode==='Transient')transient(p);else ac(p)}catch(e){throw Error(name+': '+e.message)}}});
+test('mixed lab numerical value',()=>{const r=solve(labs[3][2]()).results.find(r=>r.id==='V1');near(r.i,-.01,1e-10)});

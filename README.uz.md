@@ -1,0 +1,19 @@
+# Electronics Lab Pro 1.0.0
+
+Android va kompyuter brauzerida ishlaydigan virtual elektronika laboratoriyasi. Node.js 20+ yetarli; pullik API, React yoki tashqi npm paketi shart emas.
+
+## Ishga tushirish
+
+```sh
+cd frontend
+npm ci --offline
+npm test
+npm run build
+npm run dev
+```
+
+Chrome: http://127.0.0.1:5173. Demo → Run (DC) orqali 5 mA natijani ko‘ring. Wire rejimida ikkita pinni tanlang. Labs menyusida 18 ta tayyor virtual sxema bor. Transient va AC rejimlarida signalni tanlab grafik oling. JSON, SVG va CSV eksport mavjud.
+
+GitHub Pages uchun repository Settings → Pages → GitHub Actions ni tanlang. CI va deploy workflow paketda bor.
+
+Cheklovlar: bu ta’limiy model, SPICE o‘rnini bosmaydi. BJT, MOSFET, Op-Amp, FastAPI backend, to‘liq lokalizatsiya va professional asboblar hali mavjud emas. PWA kodi tayyor, brauzerda oflayn tekshiruv qolgan. 23 ta avtomatik hisoblash testi va statik build o‘tdi. Real Android qurilmasidagi ushbu yangi versiya hali tekshirilmagan.

@@ -1,0 +1,8 @@
+node_modules/
+frontend/dist/
+.test-build/
+.env
+*.db
+*.sqlite
+__pycache__/
+.DS_Store
