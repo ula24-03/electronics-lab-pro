@@ -26,3 +26,6 @@ Wokwi uslubidan ilhomlangan ikki panelli muharrir, rangli simlar, kod qoralamasi
 ## 2.0.0 — Mikrokontroller laboratoriyasi
 
 ESP32 / Arduino Lab tugmasini bosing. Platani va misolni tanlab, Load example va Start ni bosing. LED, tugma, PWM, virtual DHT22, OLED/LCD, servo va Serial Monitor mavjud. Bu cheklangan Arduino uslubidagi interpretator, haqiqiy C++ yoki CPU emulyatsiyasi emas. Breadboard grafik tasvir va GPIO signal xaritasi sifatida ishlaydi; analog yadro alohida.
+
+### 3.0 — veb-interfeys
+Yangi SVG logotip, ikonlar, rangli kod muharriri, komponentlarni sudrash, zoom, JSON import va virtual GPIO signal grafigi. MCU laboratoriyasida jami 9 ta misol. GPIO pinlar tanlov orqali bog‘lanadi; breadboard grafik model, haqiqiy ESP32/AVR firmware emulyatsiyasi emas. Android APK kerak emas. 33 ta mavjud test va statik build o‘tdi; brauzer tekshiruvi muhit cheklovi sababli yakunlanmadi.

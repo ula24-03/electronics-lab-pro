@@ -1,3 +1,10 @@
+## 3.0.0
+
+- Unified visual identity and original SVG logo.
+- MCU syntax coloring, graphical part dragging, zoom and JSON import.
+- Sampled GPIO trace and four additional MCU examples.
+- Preserves analog solver and educational MCU interpreter.
+
 # Changelog
 
 ## 2.0.0 — MCU educational lab
