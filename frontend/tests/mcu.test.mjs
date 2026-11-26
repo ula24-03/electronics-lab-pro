@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {compile,VirtualMCU} from '../src/mcu-engine.mjs';
+const machine=(code,board)=>new VirtualMCU(compile(code),board);const run=(m,n=20)=>{for(let i=0;i<n;i++)m.tick(20)};
+test('blink executes setup, delay and loop',()=>{const m=machine('const int LED=2; void setup(){pinMode(LED, OUTPUT);} void loop(){digitalWrite(LED,HIGH);delay(100);digitalWrite(LED,LOW);delay(100);}');m.tick(0);assert.equal(m.outputs.get(2),255);run(m,5);assert.equal(m.outputs.get(2),0);run(m,6);assert.equal(m.outputs.get(2),255)});
+test('button and branching',()=>{const m=machine('void setup(){pinMode(2,OUTPUT);pinMode(18,INPUT);} void loop(){if(digitalRead(18)==HIGH){digitalWrite(2,HIGH);}else digitalWrite(2,LOW);delay(20);}');m.input(18,1);m.tick(0);assert.equal(m.outputs.get(2),255);m.input(18,0);run(m,2);assert.equal(m.outputs.get(2),0)});
+test('Uno PWM and ADC',()=>{const m=machine('void setup(){pinMode(9,OUTPUT);}void loop(){int x=analogRead(A0);analogWrite(9,x);delay(20);}','uno');m.input(14,128);m.tick(0);assert.equal(m.outputs.get(9),128)});
+test('sensor, OLED, servo and serial',()=>{const m=machine('void setup(){Serial.begin(115200);}void loop(){float t=simTemperature();Serial.println(t);oledPrint(t);servoWrite(19,90);delay(100);}');m.temperature=26.5;m.tick(0);assert.equal(m.display,'26.5');assert.equal(m.serial,'26.5\n');assert.equal(m.servo.get(19),90)});
+test('unsupported native syntax rejected',()=>assert.throws(()=>compile('#include <WiFi.h>\nvoid setup(){}void loop(){}'),/Unsupported/));
+test('unsupported function rejected',()=>{const m=machine('void setup(){system("test");}void loop(){}');assert.throws(()=>m.tick(0),/Unsupported API/)});
+test('input-only ESP32 pin rejected',()=>{const m=machine('void setup(){pinMode(34,OUTPUT);}void loop(){}');assert.throws(()=>m.tick(0),/Invalid pin mode/)});
+test('empty loop stays bounded',()=>{const m=machine('void setup(){} void loop(){}');run(m,100);assert.equal(m.time,2000)});
+test('arithmetic, variables and short circuit',()=>{const m=machine('int a=2;void setup(){a++;if(a==3 || missing){Serial.println(a*4);}}void loop(){delay(100);}');m.tick(0);assert.equal(m.serial,'12\n')});
+test('serial output bounded',()=>{const m=machine('void setup(){}void loop(){Serial.println("0123456789");}');run(m,3000);assert.equal(m.serial.length,12000)});

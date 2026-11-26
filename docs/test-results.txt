@@ -1,152 +1,217 @@
 
-> electronics-lab-pro@1.1.0 test
+> electronics-lab-pro@2.0.0 test
 > node --test tests/*.test.mjs
 
 TAP version 13
 # Subtest: RC backward Euler at tau
 ok 1 - RC backward Euler at tau
   ---
-  duration_ms: 16.467423
+  duration_ms: 17.747037
   type: 'test'
   ...
 # Subtest: RL backward Euler at tau
 ok 2 - RL backward Euler at tau
   ---
-  duration_ms: 12.440418
+  duration_ms: 14.7863
   type: 'test'
   ...
 # Subtest: RLC settles
 ok 3 - RLC settles
   ---
-  duration_ms: 6.097373
+  duration_ms: 5.272363
   type: 'test'
   ...
 # Subtest: DC capacitor open
 ok 4 - DC capacitor open
   ---
-  duration_ms: 0.328396
+  duration_ms: 0.295797
   type: 'test'
   ...
 # Subtest: DC inductor short
 ok 5 - DC inductor short
   ---
-  duration_ms: 0.19196
+  duration_ms: 0.246883
   type: 'test'
   ...
 # Subtest: RC low pass cutoff
 ok 6 - RC low pass cutoff
   ---
-  duration_ms: 0.815062
+  duration_ms: 0.779398
   type: 'test'
   ...
 # Subtest: RC high pass cutoff
 ok 7 - RC high pass cutoff
   ---
-  duration_ms: 0.302497
+  duration_ms: 0.395098
   type: 'test'
   ...
 # Subtest: diode forward model
 ok 8 - diode forward model
   ---
-  duration_ms: 0.212742
+  duration_ms: 0.250268
   type: 'test'
   ...
 # Subtest: LED forward model
 ok 9 - LED forward model
   ---
-  duration_ms: 0.42317
+  duration_ms: 0.37052
   type: 'test'
   ...
 # Subtest: reverse diode leakage
 ok 10 - reverse diode leakage
   ---
-  duration_ms: 0.401146
+  duration_ms: 0.468358
   type: 'test'
   ...
 # Subtest: AC rejects nonlinear parts
 ok 11 - AC rejects nonlinear parts
   ---
-  duration_ms: 0.535098
+  duration_ms: 0.424602
   type: 'test'
   ...
 # Subtest: invalid duration and steps
 ok 12 - invalid duration and steps
   ---
-  duration_ms: 0.129196
+  duration_ms: 0.117818
   type: 'test'
   ...
 # Subtest: invalid capacitor
 ok 13 - invalid capacitor
   ---
-  duration_ms: 0.106831
+  duration_ms: 0.173943
   type: 'test'
   ...
 # Subtest: all available labs solve
 ok 14 - all available labs solve
   ---
-  duration_ms: 11.452566
+  duration_ms: 11.920366
   type: 'test'
   ...
 # Subtest: mixed lab numerical value
 ok 15 - mixed lab numerical value
   ---
-  duration_ms: 0.191049
+  duration_ms: 0.176207
   type: 'test'
   ...
 # Subtest: 5 V / 1kΩ
 ok 16 - 5 V / 1kΩ
   ---
-  duration_ms: 2.370091
+  duration_ms: 2.05631
   type: 'test'
   ...
 # Subtest: series
 ok 17 - series
   ---
-  duration_ms: 0.499865
+  duration_ms: 0.36385
   type: 'test'
   ...
 # Subtest: parallel
 ok 18 - parallel
   ---
-  duration_ms: 0.444021
+  duration_ms: 0.303299
   type: 'test'
   ...
 # Subtest: divider
 ok 19 - divider
   ---
-  duration_ms: 0.421767
+  duration_ms: 0.28383
   type: 'test'
   ...
 # Subtest: missing ground
 ok 20 - missing ground
   ---
-  duration_ms: 0.636051
+  duration_ms: 0.413345
   type: 'test'
   ...
 # Subtest: floating node
 ok 21 - floating node
   ---
-  duration_ms: 0.267534
+  duration_ms: 0.171359
   type: 'test'
   ...
 # Subtest: invalid resistor
 ok 22 - invalid resistor
   ---
-  duration_ms: 0.268947
+  duration_ms: 0.211379
   type: 'test'
   ...
 # Subtest: bad wire
 ok 23 - bad wire
   ---
-  duration_ms: 0.145059
+  duration_ms: 0.136837
   type: 'test'
   ...
-1..23
-# tests 23
+# Subtest: blink executes setup, delay and loop
+ok 24 - blink executes setup, delay and loop
+  ---
+  duration_ms: 2.896521
+  type: 'test'
+  ...
+# Subtest: button and branching
+ok 25 - button and branching
+  ---
+  duration_ms: 0.394226
+  type: 'test'
+  ...
+# Subtest: Uno PWM and ADC
+ok 26 - Uno PWM and ADC
+  ---
+  duration_ms: 0.159812
+  type: 'test'
+  ...
+# Subtest: sensor, OLED, servo and serial
+ok 27 - sensor, OLED, servo and serial
+  ---
+  duration_ms: 0.300865
+  type: 'test'
+  ...
+# Subtest: unsupported native syntax rejected
+ok 28 - unsupported native syntax rejected
+  ---
+  duration_ms: 0.397842
+  type: 'test'
+  ...
+# Subtest: unsupported function rejected
+ok 29 - unsupported function rejected
+  ---
+  duration_ms: 0.197549
+  type: 'test'
+  ...
+# Subtest: input-only ESP32 pin rejected
+ok 30 - input-only ESP32 pin rejected
+  ---
+  duration_ms: 0.200883
+  type: 'test'
+  ...
+# Subtest: empty loop stays bounded
+ok 31 - empty loop stays bounded
+  ---
+  duration_ms: 0.130287
+  type: 'test'
+  ...
+# Subtest: arithmetic, variables and short circuit
+ok 32 - arithmetic, variables and short circuit
+  ---
+  duration_ms: 0.375007
+  type: 'test'
+  ...
+# Subtest: serial output bounded
+ok 33 - serial output bounded
+  ---
+  duration_ms: 7.563688
+  type: 'test'
+  ...
+1..33
+# tests 33
 # suites 0
-# pass 23
+# pass 33
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 116.205653
+# duration_ms 116.905299
+
+> electronics-lab-pro@2.0.0 build
+> node scripts/build.mjs
+
+Static build ready: frontend/dist

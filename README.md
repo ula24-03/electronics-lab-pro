@@ -1,6 +1,12 @@
-# Electronics Lab Pro — 1.1.0
+# Electronics Lab Pro — 2.0.0
 
 A dependency-free, mobile-friendly educational circuit workbench. Create virtual circuits, connect pins, change component values, and inspect genuine calculated DC, transient and AC responses. Designed for Android + Termux and static hosting.
+
+## Microcontroller Lab (2.0.0)
+
+Open **ESP32 / Arduino Lab** in the analog workbench toolbar. Select the board and example, click Load example, then Start. Five runnable examples cover blink, button, PWM potentiometer, temperature/OLED and servo. Add up to eight virtual parts, assign signal pins, view the serial monitor, save locally or export JSON.
+
+This is a bounded educational Arduino-like interpreter, not a C++ compiler or ESP32/AVR CPU emulator. Breadboard and wires visualize signal mapping only; no electrical co-simulation or physical pinout guarantee. DHT22, OLED/LCD and servo use virtual APIs (`simTemperature`, `simHumidity`, `oledPrint`, `servoWrite`); no I2C, Wi-Fi, libraries, interrupts, exact timing or full C++ semantics. The interpreter has simplified numeric and variable semantics, a 20 ms virtual tick, and selected virtual pins. The analog workbench remains independent. See `docs/mcu.md`.
 
 ## Quick start
 
@@ -38,7 +44,7 @@ The interface is inspired by browser-based electronics IDEs, with an editable lo
 
 ## Tests
 
-`npm test` runs 23 automated tests, including analytic DC/RC/RL/AC benchmarks, diode/LED models, invalid projects, and execution of all 18 available labs. `npm run build` copies the static files and checks JavaScript syntax and manifest JSON. See `docs/validation.md` for limitations and manual checks. A physical Android browser was not tested for this release.
+`npm test` runs 33 automated tests (23 analog and 10 MCU), including analytic DC/RC/RL/AC benchmarks, diode/LED models, invalid projects, and execution of all 18 available labs. `npm run build` copies the static files and checks JavaScript syntax and manifest JSON. See `docs/validation.md` for limitations and manual checks. A physical Android browser was not tested for this release.
 
 ## GitHub Pages
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0 — MCU educational lab
+- Added bounded Arduino-like interpreter, ESP32/Uno virtual profiles, signal mapping and virtual peripherals.
+- Added five interactive examples and serial monitor, local save and JSON export.
+- Added 10 MCU tests; preserved analog engine and offline static build.
+- Browser navigation blocked by environment policy; UI, actual Android behavior and deployment not verified.
+
+
 ## 1.0.0 — portfolio package
 - Added RLC transient, linear AC sweep and educational diode/LED models.
 - Added 18 runnable example circuits, result plots and CSV/SVG exports.

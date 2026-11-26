@@ -22,3 +22,7 @@ Cheklovlar: bu ta’limiy model, SPICE o‘rnini bosmaydi. BJT, MOSFET, Op-Amp, 
 ## 1.1.0 interfeysi
 
 Wokwi uslubidan ilhomlangan ikki panelli muharrir, rangli simlar, kod qoralamasi va diagram.json ko‘rinishi. ESP32 rasmi faqat namuna: mikrokontroller kodi bajarilmaydi. Start mavjud elektron sxema hisoblagichini ishga tushiradi.
+
+## 2.0.0 — Mikrokontroller laboratoriyasi
+
+ESP32 / Arduino Lab tugmasini bosing. Platani va misolni tanlab, Load example va Start ni bosing. LED, tugma, PWM, virtual DHT22, OLED/LCD, servo va Serial Monitor mavjud. Bu cheklangan Arduino uslubidagi interpretator, haqiqiy C++ yoki CPU emulyatsiyasi emas. Breadboard grafik tasvir va GPIO signal xaritasi sifatida ishlaydi; analog yadro alohida.
