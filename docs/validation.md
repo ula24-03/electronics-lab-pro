@@ -11,3 +11,7 @@ Manual browser checklist:
 6. Change theme, inspect mobile portrait and landscape, pan and zoom.
 7. After successful first online visit, reload offline and verify service worker assets are present.
 8. Enable GitHub Pages, inspect both workflows, open the deployment URL and repeat the demo.
+
+
+## 1.1.0 update
+All 23 numerical tests and static build passed. Chromium navigation to the local server was blocked by the execution environment (ERR_BLOCKED_BY_ADMINISTRATOR); desktop and mobile UI, sketch persistence and offline behavior require manual verification.

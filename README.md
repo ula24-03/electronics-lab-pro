@@ -1,4 +1,4 @@
-# Electronics Lab Pro — 1.0.0
+# Electronics Lab Pro — 1.1.0
 
 A dependency-free, mobile-friendly educational circuit workbench. Create virtual circuits, connect pins, change component values, and inspect genuine calculated DC, transient and AC responses. Designed for Android + Termux and static hosting.
 
@@ -27,6 +27,10 @@ Open `http://127.0.0.1:5173` while Termux is running. Demo → Run in DC mode: t
 - 18 runnable example labs, two explicitly unavailable roadmap entries.
 - Local save, validated JSON import/export, SVG export, partial Uzbek/English interface, light/dark theme.
 - Service worker, web manifest, static GitHub Pages build. Offline support is implemented but has not been browser-verified in this environment.
+
+## Split-pane workbench (1.1.0)
+
+The interface is inspired by browser-based electronics IDEs, with an editable local sketch draft, a read-only live diagram JSON tab, a light circuit workspace, colored wires, and a calculated-output monitor. ESP32 board artwork is illustrative only; no firmware compilation, CPU/GPIO emulation, breadboard connectivity, or ESP32 serial output is implemented. Start runs the existing analog circuit analysis, not the sketch. The interface uses original artwork and does not include Wokwi code or assets.
 
 ## Architecture
 

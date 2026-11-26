@@ -17,3 +17,8 @@ Chrome: http://127.0.0.1:5173. Demo → Run (DC) orqali 5 mA natijani ko‘ring.
 GitHub Pages uchun repository Settings → Pages → GitHub Actions ni tanlang. CI va deploy workflow paketda bor.
 
 Cheklovlar: bu ta’limiy model, SPICE o‘rnini bosmaydi. BJT, MOSFET, Op-Amp, FastAPI backend, to‘liq lokalizatsiya va professional asboblar hali mavjud emas. PWA kodi tayyor, brauzerda oflayn tekshiruv qolgan. 23 ta avtomatik hisoblash testi va statik build o‘tdi. Real Android qurilmasidagi ushbu yangi versiya hali tekshirilmagan.
+
+
+## 1.1.0 interfeysi
+
+Wokwi uslubidan ilhomlangan ikki panelli muharrir, rangli simlar, kod qoralamasi va diagram.json ko‘rinishi. ESP32 rasmi faqat namuna: mikrokontroller kodi bajarilmaydi. Start mavjud elektron sxema hisoblagichini ishga tushiradi.

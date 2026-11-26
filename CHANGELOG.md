@@ -9,3 +9,9 @@
 
 ## 0.1.0
 - Initial DC circuit editor and solver.
+
+## 1.1.0 — Split-pane workbench
+- Original Wokwi-inspired editor and light circuit workspace, colored wires and illustrated component bodies.
+- Local sketch draft editor, live read-only diagram JSON, ESP32 board illustration, results monitor.
+- ESP32 firmware is not compiled or emulated; illustration is not a circuit component. Start runs the existing circuit solver only.
+- Preserved all 23 engine tests and static hosting. Browser interaction verification remains pending.
