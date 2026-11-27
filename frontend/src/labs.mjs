@@ -21,3 +21,8 @@ export const labs=[
 ['LED virtual modeli','DC',()=>series([['V',5],['R',1000],['LED',2]]),'≈2.970 mA, soddalashtirilgan model'],
 ['NPN tranzistor','Unavailable',null,'Keyingi versiya: model mavjud emas'],
 ['Op-Amp invertor/noinvertor','Unavailable',null,'Keyingi versiya: model mavjud emas']];
+
+// v3.2 finite-impedance virtual instruments.
+function withMeter(kind){const p=example();if(kind==='AM'){const q={id:'AM1',kind,value:.01,x:240,y:120,rotation:0};p.parts.push(q);p.wires=p.wires.filter(w=>!(w.a==='V1:a'&&w.b==='R1:a'));p.wires.push({a:'V1:a',b:'AM1:a'},{a:'AM1:b',b:'R1:a'});}else{p.parts.push({id:kind+'1',kind,value:kind==='VM'?1e7:1e6,x:480,y:190,rotation:90});p.wires.push({a:'R1:a',b:kind+'1:a'},{a:'R1:b',b:kind+'1:b'});}return p;}
+function sineLab(){const p=withMeter('OSC');p.parts[0]={...p.parts[0],kind:'GEN',frequency:50};return p;}
+labs.push(['Voltmetr: parallel ulanish','DC',()=>withMeter('VM'),'10 MΩ input; VM1: 5 V'],['Ampermetr: ketma-ket ulanish','DC',()=>withMeter('AM'),'0.01 Ω shunt; AM1 ≈ 5 mA'],['Ossillograf: RC zaryadlanish','Transient',()=>{const p=series([['V',5],['R',1000],['C',.0001]]);p.parts.push({id:'OSC1',kind:'OSC',value:1e6,x:510,y:240,rotation:90});p.wires.push({a:'C3:a',b:'OSC1:a'},{a:'C3:b',b:'OSC1:b'});return p;},'OSC1: kondensator kuchlanishi'],['Sinus generatori va ossillograf','Transient',sineLab,'50 Hz, 5 V peak; OSC1 waveform']);

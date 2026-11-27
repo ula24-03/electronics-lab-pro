@@ -1,4 +1,4 @@
-# Electronics Lab Pro — 3.1.0
+# Electronics Lab Pro — 3.2.0
 
 A dependency-free, mobile-friendly educational circuit workbench. Create virtual circuits, connect pins, change component values, and inspect genuine calculated DC, transient and AC responses. Designed for Android + Termux and static hosting.
 
@@ -25,12 +25,12 @@ Open `http://127.0.0.1:5173` while Termux is running. Demo → Run in DC mode: t
 ## Implemented features
 
 - SVG circuit editor with snapping, pan, zoom, rotation, duplicate, delete, explicit pin connections, and undo/redo.
-- Nine component types: resistor, ideal voltage/current sources, ground, switch, capacitor, inductor, piecewise-linear diode and LED.
+- Original nine component types: resistor, ideal voltage/current sources, ground, switch, capacitor, inductor, piecewise-linear diode and LED.
 - DC modified nodal analysis with pivoted Gaussian elimination; capacitor open and inductor short in DC.
 - Backward Euler transient response, zero initial capacitor voltage and inductor current, constant-source step input.
 - Linear AC complex MNA using a real block matrix, logarithmic frequency sweep, magnitude (dBV referenced to 1 V) and phase.
 - Per-element voltage, current, power, time-domain charts and CSV results. AC reports voltage magnitude and phase, not a general transfer-function ratio.
-- 18 runnable example labs, two explicitly unavailable roadmap entries.
+- 22 runnable example labs, two explicitly unavailable roadmap entries.
 - Local save, validated JSON import/export, SVG export, partial Uzbek/English interface, light/dark theme.
 - Service worker, web manifest, static GitHub Pages build. Offline support is implemented but has not been browser-verified in this environment.
 
@@ -52,7 +52,7 @@ Push the source to a repository with default branch `main`. In repository Settin
 
 ## Model limitations
 
-Educational virtual circuits only, not real electrical design or a SPICE replacement. Ideal sources, lumped elements and simplified 10 Ω on / 1 GΩ off diode models; no reverse breakdown, temperature, transistor or op-amp models. No arbitrary waveform generator, physical instrument emulation, backend, multi-project database, or full translation. Wires connect only explicit pins, and geometric intersections alone do not create connections. AC is linear only; transient uses a fixed time step. DC supports up to 100 parts, transient/AC up to 40; these are input limits, not performance guarantees. Some valid but ill-conditioned circuits can be rejected. See `docs/architecture.md`.
+Educational virtual circuits only, not real electrical design or a SPICE replacement. Ideal sources, lumped elements and simplified 10 Ω on / 1 GΩ off diode models; no reverse breakdown, temperature, transistor or op-amp models. No arbitrary waveform generator (sine only), physical instrument emulation, backend, multi-project database, or full translation. Wires connect only explicit pins, and geometric intersections alone do not create connections. AC is linear only; transient uses a fixed time step. DC supports up to 100 parts, transient/AC up to 40; these are input limits, not performance guarantees. Some valid but ill-conditioned circuits can be rejected. See `docs/architecture.md`.
 
 MIT license. Contributions and reproducible bug reports are welcome.
 
@@ -63,3 +63,7 @@ Original SVG branding, a unified dark UI, syntax-highlighted sketch editing, dra
 ## Version 3.1 — Digital instruments and UI refresh
 
 Original SVG palette symbols, responsive analog workspace, selected-component digital DC voltage/current/power readouts, and per-component result cards. Meter symbols V/A/W are calculated readouts, not independently wired electrical models. Voltage and current sources retain distinct symbols. Solver, project schema and MCU interpreter are unchanged. Added three instrument formatting tests; run the entire suite before deploying.
+
+## Version 3.2 — Wired virtual instruments
+
+VM (10 MΩ), AM (0.01 Ω shunt), OSC (1 MΩ) are finite-resistance two-terminal devices with editable input/shunt resistance. Use VM/OSC in parallel and AM in series in the virtual circuit. OSC displays the selected voltage trace in Transient mode. GEN is a zero-offset sine source with editable peak amplitude and frequency (default 50 Hz); DC is zero and AC sweep uses peak amplitude. Transient requires at least 20 samples per cycle in the UI. Four extra runnable labs and a focus view are included. No hardware emulation, automatic ranging, BJT/MOSFET or op-amp models; 22 runnable analog labs, not 50.

@@ -10,3 +10,6 @@ body.elp-analog.light{--lab-bg:#e9eff6;--lab-panel:#f8fafc;--lab-line:#b9c9dc;--
 @media(max-width:880px){.elp-analog main{grid-template-columns:1fr;padding:8px;gap:8px}.elp-analog .simulator{order:-1}.elp-analog .codepane{min-height:220px}.elp-analog .editorwrap{min-height:190px}.elp-analog #canvas{min-height:310px;height:360px}.elp-analog footer{margin:0 8px 8px;padding:11px}.elp-analog .simbody aside{max-width:100%}}
 @media(max-width:520px){.elp-meter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.elp-meter:last-child{grid-column:1/-1}.elp-meter{padding:9px}.elp-meter-display{padding:8px}.elp-analog #canvas{height:320px;min-height:280px}.elp-analog .simtop{padding:7px}.elp-analog .simtop button{padding:5px 8px}.elp-analog .elp-results-grid{grid-template-columns:1fr}.elp-analog #palette button{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.elp-analog button{transition:none}}
+
+/* v3.2 focus view */
+.elp-analog.elp-focus main{grid-template-columns:minmax(0,1fr)!important}.elp-analog.elp-focus .codepane{display:none}.elp-analog.elp-focus #canvas{height:clamp(340px,65vh,900px);min-height:340px}.elp-v32-note{line-height:1.5}.elp-analog #expandcanvas[aria-pressed=true]{background:#08765d;color:white;border-color:#0c9776}

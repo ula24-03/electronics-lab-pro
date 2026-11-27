@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {models,series,solve,transient,ac,validate} from '../src/engine.mjs';import {labs} from '../src/labs.mjs';
+const near=(a,b,t=1e-8)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`);
+const get=(data,id)=>data.results.find(r=>r.id===id);
+const lab=name=>labs.find(x=>x[0].startsWith(name))[2]();
+test('VM measures 5 V and draws finite current',()=>{const p=lab('Voltmetr:');const r=get(solve(p),'VM1');near(r.v,5);near(r.i,5e-7,1e-12)});
+test('AM series measurement includes shunt loading',()=>{const r=get(solve(lab('Ampermetr:')),'AM1');near(r.i,5/1000.01,1e-12);near(r.v,.01*r.i,1e-12)});
+test('OSC reads RC voltage in transient',()=>{const p=lab('Ossillograf:');const f=transient(p,{duration:.5,steps:500});const y=f.map(x=>get(x,'OSC1').v);assert.ok(y[0]>0&&y[0]<.1);assert.ok(y.at(-1)>4.9&&y.at(-1)<5);assert.ok(y.every((v,i)=>!i||v>=y[i-1]-1e-10))});
+test('GEN adjustable sinusoidal frequency',()=>{const p=lab('Sinus generatori');p.parts[0].frequency=25;const f=transient(p,{duration:.04,steps:80});for(const x of f)near(get(x,'OSC1').v,5*Math.sin(2*Math.PI*25*x.time));near(get(solve(p),'OSC1').v,0)});
+test('GEN AC and meter impedance',()=>{const p=lab('Sinus generatori');for(const f of ac(p,{start:10,stop:100,points:5}))near(get(f,'OSC1').magnitude,5)});
+test('invalid meter resistance and generator frequency rejected',()=>{const p=lab('Voltmetr:');p.parts.at(-1).value=0;assert.throws(()=>validate(p));const q=lab('Sinus generatori');q.parts[0].frequency=0;assert.throws(()=>validate(q));assert.equal(models.AM.value,.01)});
