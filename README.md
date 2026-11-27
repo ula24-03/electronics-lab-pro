@@ -1,4 +1,4 @@
-# Electronics Lab Pro — 2.0.0
+# Electronics Lab Pro — 3.1.0
 
 A dependency-free, mobile-friendly educational circuit workbench. Create virtual circuits, connect pins, change component values, and inspect genuine calculated DC, transient and AC responses. Designed for Android + Termux and static hosting.
 
@@ -59,3 +59,7 @@ MIT license. Contributions and reproducible bug reports are welcome.
 ## Version 3.0 — Web workbench refresh
 
 Original SVG branding, a unified dark UI, syntax-highlighted sketch editing, draggable graphical virtual parts, canvas zoom, local project JSON import, four additional MCU example presets (nine total), and a sampled GPIO logic trace. GPIO routing still uses the part's signal selector rather than a physical netlist. Logic trace samples at virtual 20 ms intervals and is not a hardware logic analyzer; PWM carrier and shorter pulses are not represented. No AVR/ESP32 firmware execution, physical breadboard model, or external Arduino libraries. No native mobile application required. Browser interaction verification was blocked by the execution environment; the 33 existing numerical and interpreter tests and static build passed.
+
+## Version 3.1 — Digital instruments and UI refresh
+
+Original SVG palette symbols, responsive analog workspace, selected-component digital DC voltage/current/power readouts, and per-component result cards. Meter symbols V/A/W are calculated readouts, not independently wired electrical models. Voltage and current sources retain distinct symbols. Solver, project schema and MCU interpreter are unchanged. Added three instrument formatting tests; run the entire suite before deploying.
