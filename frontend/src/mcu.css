@@ -5,3 +5,7 @@
 
 /* v3.1 cohesive workbench visual polish */
 .sectionhead b{letter-spacing:.015em}.sectionhead{min-height:48px}.editor,.simulation,footer section{border-radius:14px}.part{box-shadow:0 2px 8px #0002}.part select,.part input{accent-color:#3adbbd}.pins span{border-radius:6px;padding:5px 7px}.pins .on{background:#08765d;border-color:#3adbbd}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #3adbbd;outline-offset:2px}
+
+footer .sectionhead { flex-wrap: wrap; gap: .5rem; }
+#downloadtrace:disabled { opacity: .5; }
+#downloadtrace:focus-visible { outline: 2px solid #38d9bd; outline-offset: 2px; }

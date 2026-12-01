@@ -1,1 +1,22 @@
-import {mkdir,cp,readFile} from 'node:fs/promises';import {execFileSync} from 'node:child_process';const root=new URL('../',import.meta.url),dest=new URL('../dist/',import.meta.url);await mkdir(dest,{recursive:true});for(const f of ['index.html','mcu.html','manifest.webmanifest','icon.svg','sw.js','src'])await cp(new URL(f,root),new URL(f,dest),{recursive:true});for(const f of ['src/main.mjs','src/instrument-ui.mjs','src/engine.mjs','src/labs.mjs','src/mcu-engine.mjs','src/mcu-ui.mjs','sw.js'])execFileSync(process.execPath,['--check',new URL(f,dest).pathname],{stdio:'inherit'});JSON.parse(await readFile(new URL('manifest.webmanifest',dest),'utf8'));console.log('Static build ready: frontend/dist');
+import { cp, mkdir, readdir, readFile, rm } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const root = new URL('../', import.meta.url);
+const output = new URL('dist/', root);
+const entryFiles = ['index.html', 'mcu.html', 'manifest.webmanifest', 'icon.svg', 'sw.js', 'src'];
+
+for (const entry of await readdir(new URL('src/', root))) {
+    if (entry.endsWith('.mjs')) {
+        execFileSync(process.execPath, ['--check', fileURLToPath(new URL('src/' + entry, root))]);
+    }
+}
+execFileSync(process.execPath, ['--check', fileURLToPath(new URL('sw.js', root))]);
+JSON.parse(await readFile(new URL('manifest.webmanifest', root), 'utf8'));
+
+await rm(output, { recursive: true, force: true });
+await mkdir(output, { recursive: true });
+for (const entry of entryFiles) {
+    await cp(new URL(entry, root), new URL(entry, output), { recursive: true });
+}
+console.log('Static build ready: frontend/dist');

@@ -29,3 +29,5 @@ ESP32 / Arduino Lab tugmasini bosing. Platani va misolni tanlab, Load example va
 
 ### 3.0 — veb-interfeys
 Yangi SVG logotip, ikonlar, rangli kod muharriri, komponentlarni sudrash, zoom, JSON import va virtual GPIO signal grafigi. MCU laboratoriyasida jami 9 ta misol. GPIO pinlar tanlov orqali bog‘lanadi; breadboard grafik model, haqiqiy ESP32/AVR firmware emulyatsiyasi emas. Android APK kerak emas. 33 ta mavjud test va statik build o‘tdi; brauzer tekshiruvi muhit cheklovi sababli yakunlanmadi.
+
+MCU Lab’dagi **Logic Analyzer** oynasida GPIO tanlang. **Export CSV** tugmasi ekrandagi oxirgi 100 tagacha o‘lchovni vaqt (ms), pin va raqamli sath ustunlari bilan saqlaydi.
