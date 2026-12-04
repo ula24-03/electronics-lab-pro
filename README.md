@@ -67,3 +67,7 @@ Original SVG palette symbols, responsive analog workspace, selected-component di
 ## Version 3.2 — Wired virtual instruments
 
 VM (10 MΩ), AM (0.01 Ω shunt), OSC (1 MΩ) are finite-resistance two-terminal devices with editable input/shunt resistance. Use VM/OSC in parallel and AM in series in the virtual circuit. OSC displays the selected voltage trace in Transient mode. GEN is a zero-offset sine source with editable peak amplitude and frequency (default 50 Hz); DC is zero and AC sweep uses peak amplitude. Transient requires at least 20 samples per cycle in the UI. Four extra runnable labs and a focus view are included. No hardware emulation, automatic ranging, BJT/MOSFET or op-amp models; 22 runnable analog labs, not 50.
+
+### Capture a GPIO trace
+
+In **MCU Lab → Logic Analyzer**, choose a GPIO and start the simulation. Stop to inspect the waveform or select **Export CSV** to download the current buffer (up to 100 samples). Columns are simulated time in milliseconds, GPIO number, and digital level (0 or 1). The plot spans the timestamps of the visible samples. Choosing another pin clears the capture.

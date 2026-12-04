@@ -15,3 +15,7 @@ Manual browser checklist:
 
 ## 1.1.0 update
 All 23 numerical tests and static build passed. Chromium navigation to the local server was blocked by the execution environment (ERR_BLOCKED_BY_ADMINISTRATOR); desktop and mobile UI, sketch persistence and offline behavior require manual verification.
+
+## MCU trace export
+
+The current suite covers 44 Node tests, including partial capture scaling and CSV contents. The production build checks every source module and the service worker. A Chromium smoke check at 390 px and 1280 px started and stopped the MCU simulation, downloaded a GPIO trace and cleared its buffer.
